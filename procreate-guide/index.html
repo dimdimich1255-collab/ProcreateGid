@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Procreate: Секретные функции — Полный гид</title>
+  <meta name="description" content="Полный гид по секретным и малоизвестным функциям Procreate. Жесты, кисти, слои, анимация — всё в одном месте для начинающих художников." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-primary: #0a0a1a;
+      --bg-secondary: #0f0f2e;
+      --bg-card: rgba(255,255,255,0.04);
+      --bg-card-hover: rgba(255,255,255,0.08);
+      --accent-purple: #a855f7;
+      --accent-cyan: #06b6d4;
+      --accent-pink: #ec4899;
+      --accent-yellow: #eab308;
+      --accent-green: #22c55e;
+      --accent-orange: #f97316;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --border: rgba(255,255,255,0.08);
+      --glow-purple: 0 0 30px rgba(168,85,247,0.4);
+      --glow-cyan: 0 0 30px rgba(6,182,212,0.4);
+      --glow-pink: 0 0 30px rgba(236,72,153,0.4);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* ─── ANIMATED BG ─── */
+    .bg-orbs {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    }
+    .orb {
+      position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.25;
+      animation: float-orb 12s ease-in-out infinite alternate;
+    }
+    .orb-1 { width: 500px; height: 500px; background: var(--accent-purple); top: -100px; left: -150px; animation-delay: 0s; }
+    .orb-2 { width: 400px; height: 400px; background: var(--accent-cyan); top: 30%; right: -100px; animation-delay: -4s; }
+    .orb-3 { width: 350px; height: 350px; background: var(--accent-pink); bottom: -50px; left: 30%; animation-delay: -8s; }
+    .orb-4 { width: 300px; height: 300px; background: var(--accent-orange); top: 60%; left: 10%; animation-delay: -2s; }
+
+    @keyframes float-orb {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(40px, 30px) scale(1.15); }
+    }
+
+    /* ─── FLOATING PARTICLES ─── */
+    .particles { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+    .particle {
+      position: absolute; width: 4px; height: 4px; border-radius: 50%;
+      animation: particle-float linear infinite;
+    }
+    @keyframes particle-float {
+      0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateY(-20px) rotate(720deg); opacity: 0; }
+    }
+
+    /* ─── SCROLLBAR ─── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg-secondary); }
+    ::-webkit-scrollbar-thumb { background: var(--accent-purple); border-radius: 3px; }
+
+    /* ─── LAYOUT ─── */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+
+    /* ─── NAVBAR ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(10,10,26,0.85); backdrop-filter: blur(24px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+    }
+    .nav-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
+    .nav-logo {
+      font-size: 1.4rem; font-weight: 800;
+      background: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; display: flex; align-items: center; gap: 10px;
+    }
+    .nav-logo span { font-size: 1.8rem; }
+    .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .nav-link {
+      color: var(--text-secondary); text-decoration: none; font-size: 0.8rem;
+      font-weight: 500; padding: 6px 12px; border-radius: 20px; transition: all 0.25s;
+      border: 1px solid transparent;
+    }
+    .nav-link:hover {
+      color: var(--text-primary); border-color: var(--border);
+      background: var(--bg-card); transform: translateY(-1px);
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      padding: 130px 0 80px;
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(168,85,247,0.15); border: 1px solid rgba(168,85,247,0.4);
+      color: var(--accent-purple); padding: 6px 16px; border-radius: 20px;
+      font-size: 0.8rem; font-weight: 600; margin-bottom: 24px;
+      animation: pulse-badge 2s ease-in-out infinite;
+    }
+    @keyframes pulse-badge { 0%,100% { box-shadow: 0 0 0 0 rgba(168,85,247,0.3); } 50% { box-shadow: 0 0 0 10px rgba(168,85,247,0); } }
+    .hero h1 {
+      font-size: clamp(2.8rem, 7vw, 5.5rem); font-weight: 900; line-height: 1.1;
+      margin-bottom: 24px;
+    }
+    .hero h1 .line-1 {
+      display: block;
+      background: linear-gradient(135deg, #fff 30%, var(--accent-purple));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .hero h1 .line-2 {
+      display: block;
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-pink));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .hero-sub {
+      font-size: 1.15rem; color: var(--text-secondary); max-width: 620px;
+      line-height: 1.7; margin-bottom: 40px; font-weight: 400;
+    }
+    .hero-banner {
+      width: 100%; max-width: 960px; border-radius: 24px; overflow: hidden;
+      box-shadow: 0 40px 80px rgba(0,0,0,0.6), var(--glow-purple);
+      border: 1px solid var(--border); position: relative;
+      animation: hero-float 6s ease-in-out infinite;
+    }
+    @keyframes hero-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+    .hero-banner img { width: 100%; display: block; }
+
+    /* ─── CHARACTERS FLOAT ─── */
+    .characters-section {
+      display: flex; justify-content: center; align-items: center;
+      padding: 40px 0; position: relative;
+    }
+    .characters-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 28px; padding: 30px 40px;
+      display: flex; align-items: center; gap: 30px;
+      backdrop-filter: blur(12px); max-width: 900px; width: 100%;
+      box-shadow: var(--glow-cyan);
+    }
+    .characters-img { width: 200px; flex-shrink: 0; border-radius: 16px; }
+    .characters-text h2 { font-size: 1.6rem; font-weight: 800; margin-bottom: 10px;
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-pink));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .characters-text p { color: var(--text-secondary); line-height: 1.7; font-size: 0.95rem; }
+    .crew-names { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .crew-tag {
+      padding: 4px 12px; border-radius: 12px; font-size: 0.75rem; font-weight: 600;
+      border: 1px solid; animation: tag-glow 3s ease-in-out infinite alternate;
+    }
+    .tag-spider { color: #ef4444; border-color: #ef4444; background: rgba(239,68,68,0.1); }
+    .tag-pony { color: #f472b6; border-color: #f472b6; background: rgba(244,114,182,0.1); }
+    .tag-sans { color: #60a5fa; border-color: #60a5fa; background: rgba(96,165,250,0.1); }
+    .tag-brawl { color: #4ade80; border-color: #4ade80; background: rgba(74,222,128,0.1); }
+    @keyframes tag-glow { from { filter: brightness(0.9); } to { filter: brightness(1.3); } }
+
+    /* ─── STATS BAR ─── */
+    .stats-bar {
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 16px;
+      padding: 20px 0 60px;
+    }
+    .stat-chip {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 50px; padding: 10px 24px;
+      display: flex; align-items: center; gap: 10px;
+      font-size: 0.9rem; font-weight: 500;
+      transition: all 0.3s; cursor: default;
+    }
+    .stat-chip:hover { background: var(--bg-card-hover); transform: translateY(-3px); box-shadow: var(--glow-purple); }
+    .stat-num { font-weight: 800; font-size: 1.1rem; }
+
+    /* ─── SECTION HEADERS ─── */
+    .section-header { text-align: center; margin-bottom: 48px; }
+    .section-label {
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 3px;
+      text-transform: uppercase; margin-bottom: 12px; opacity: 0.7;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 900;
+      line-height: 1.2;
+    }
+    .section-desc { color: var(--text-secondary); margin-top: 12px; font-size: 0.95rem; }
+
+    /* ─── CATEGORY SECTIONS ─── */
+    .category-section { padding: 60px 0; }
+    .category-section + .category-section { border-top: 1px solid var(--border); }
+
+    .category-header {
+      display: flex; align-items: center; gap: 20px; margin-bottom: 36px;
+    }
+    .category-icon {
+      width: 60px; height: 60px; border-radius: 18px; display: flex;
+      align-items: center; justify-content: center; font-size: 1.8rem;
+      flex-shrink: 0; position: relative; overflow: hidden;
+    }
+    .category-icon::before {
+      content: ''; position: absolute; inset: 0; opacity: 0.15;
+    }
+    .cat-purple .category-icon { background: rgba(168,85,247,0.2); border: 1px solid rgba(168,85,247,0.4); box-shadow: var(--glow-purple); }
+    .cat-cyan .category-icon   { background: rgba(6,182,212,0.2); border: 1px solid rgba(6,182,212,0.4); box-shadow: var(--glow-cyan); }
+    .cat-pink .category-icon   { background: rgba(236,72,153,0.2); border: 1px solid rgba(236,72,153,0.4); box-shadow: var(--glow-pink); }
+    .cat-yellow .category-icon { background: rgba(234,179,8,0.2); border: 1px solid rgba(234,179,8,0.4); box-shadow: 0 0 30px rgba(234,179,8,0.3); }
+    .cat-green .category-icon  { background: rgba(34,197,94,0.2); border: 1px solid rgba(34,197,94,0.4); box-shadow: 0 0 30px rgba(34,197,94,0.3); }
+    .cat-orange .category-icon { background: rgba(249,115,22,0.2); border: 1px solid rgba(249,115,22,0.4); box-shadow: 0 0 30px rgba(249,115,22,0.3); }
+    .cat-red .category-icon    { background: rgba(239,68,68,0.2); border: 1px solid rgba(239,68,68,0.4); box-shadow: 0 0 30px rgba(239,68,68,0.3); }
+    .cat-teal .category-icon   { background: rgba(20,184,166,0.2); border: 1px solid rgba(20,184,166,0.4); box-shadow: 0 0 30px rgba(20,184,166,0.3); }
+
+    .category-title-wrap h2 { font-size: 1.8rem; font-weight: 800; }
+    .category-title-wrap p { color: var(--text-secondary); font-size: 0.9rem; margin-top: 4px; }
+    .cat-count {
+      margin-left: auto; font-size: 0.75rem; font-weight: 700;
+      padding: 4px 12px; border-radius: 20px;
+    }
+    .cat-purple .cat-count { background: rgba(168,85,247,0.15); color: var(--accent-purple); }
+    .cat-cyan .cat-count   { background: rgba(6,182,212,0.15); color: var(--accent-cyan); }
+    .cat-pink .cat-count   { background: rgba(236,72,153,0.15); color: var(--accent-pink); }
+    .cat-yellow .cat-count { background: rgba(234,179,8,0.15); color: var(--accent-yellow); }
+    .cat-green .cat-count  { background: rgba(34,197,94,0.15); color: var(--accent-green); }
+    .cat-orange .cat-count { background: rgba(249,115,22,0.15); color: var(--accent-orange); }
+    .cat-red .cat-count    { background: rgba(239,68,68,0.15); color: #ef4444; }
+    .cat-teal .cat-count   { background: rgba(20,184,166,0.15); color: #14b8a6; }
+
+    /* ─── TIP CARDS GRID ─── */
+    .tips-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 16px;
+    }
+    .tip-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 20px; padding: 24px;
+      transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative; overflow: hidden; cursor: default;
+    }
+    .tip-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .tip-card:hover { background: var(--bg-card-hover); transform: translateY(-6px); }
+    .tip-card:hover::before { opacity: 1; }
+
+    .cat-purple .tip-card::before { background: linear-gradient(90deg, transparent, var(--accent-purple), transparent); }
+    .cat-cyan .tip-card::before   { background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent); }
+    .cat-pink .tip-card::before   { background: linear-gradient(90deg, transparent, var(--accent-pink), transparent); }
+    .cat-yellow .tip-card::before { background: linear-gradient(90deg, transparent, var(--accent-yellow), transparent); }
+    .cat-green .tip-card::before  { background: linear-gradient(90deg, transparent, var(--accent-green), transparent); }
+    .cat-orange .tip-card::before { background: linear-gradient(90deg, transparent, var(--accent-orange), transparent); }
+    .cat-red .tip-card::before    { background: linear-gradient(90deg, transparent, #ef4444, transparent); }
+    .cat-teal .tip-card::before   { background: linear-gradient(90deg, transparent, #14b8a6, transparent); }
+
+    .cat-purple .tip-card:hover { box-shadow: var(--glow-purple); border-color: rgba(168,85,247,0.3); }
+    .cat-cyan .tip-card:hover   { box-shadow: var(--glow-cyan); border-color: rgba(6,182,212,0.3); }
+    .cat-pink .tip-card:hover   { box-shadow: var(--glow-pink); border-color: rgba(236,72,153,0.3); }
+    .cat-yellow .tip-card:hover { box-shadow: 0 0 30px rgba(234,179,8,0.3); border-color: rgba(234,179,8,0.3); }
+    .cat-green .tip-card:hover  { box-shadow: 0 0 30px rgba(34,197,94,0.3); border-color: rgba(34,197,94,0.3); }
+    .cat-orange .tip-card:hover { box-shadow: 0 0 30px rgba(249,115,22,0.3); border-color: rgba(249,115,22,0.3); }
+    .cat-red .tip-card:hover    { box-shadow: 0 0 30px rgba(239,68,68,0.3); border-color: rgba(239,68,68,0.3); }
+    .cat-teal .tip-card:hover   { box-shadow: 0 0 30px rgba(20,184,166,0.3); border-color: rgba(20,184,166,0.3); }
+
+    .tip-title {
+      font-size: 1rem; font-weight: 700; margin-bottom: 10px;
+      display: flex; align-items: flex-start; gap: 10px;
+    }
+    .tip-emoji { font-size: 1.2rem; flex-shrink: 0; margin-top: -1px; }
+    .tip-body { color: var(--text-secondary); font-size: 0.875rem; line-height: 1.7; }
+    .tip-gesture {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255,255,255,0.06); border: 1px solid var(--border);
+      border-radius: 8px; padding: 3px 10px; font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem; color: var(--text-primary); margin-top: 10px;
+    }
+    .tip-hot { position: absolute; top: 14px; right: 14px; font-size: 0.65rem; font-weight: 700;
+      padding: 2px 8px; border-radius: 10px; background: rgba(234,179,8,0.2);
+      color: var(--accent-yellow); border: 1px solid rgba(234,179,8,0.3); letter-spacing: 1px; }
+
+    /* ─── QUICK REF TABLE ─── */
+    .quick-ref { padding: 60px 0; }
+    .ref-table-wrap {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px;
+      overflow: hidden;
+    }
+    table { width: 100%; border-collapse: collapse; }
+    th {
+      background: rgba(255,255,255,0.04); padding: 14px 20px;
+      text-align: left; font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase; color: var(--text-secondary);
+      border-bottom: 1px solid var(--border);
+    }
+    td { padding: 14px 20px; font-size: 0.9rem; border-bottom: 1px solid var(--border); }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(255,255,255,0.03); }
+    .ref-gesture { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem;
+      color: var(--accent-cyan); background: rgba(6,182,212,0.08);
+      padding: 4px 10px; border-radius: 6px; display: inline-block; }
+    .ref-action { font-weight: 600; }
+    .ref-cat-badge { font-size: 0.7rem; padding: 2px 8px; border-radius: 10px; font-weight: 600; }
+
+    /* ─── EASTER EGG SECTION ─── */
+    .easter-egg {
+      margin: 40px 0; padding: 40px;
+      background: linear-gradient(135deg, rgba(168,85,247,0.1), rgba(6,182,212,0.1), rgba(236,72,153,0.1));
+      border: 1px solid var(--border); border-radius: 28px;
+      text-align: center; position: relative; overflow: hidden;
+    }
+    .easter-egg::before {
+      content: ''; position: absolute; inset: -50%; border-radius: 50%;
+      background: conic-gradient(from 0deg, var(--accent-purple), var(--accent-cyan), var(--accent-pink), var(--accent-yellow), var(--accent-purple));
+      animation: spin-bg 10s linear infinite; opacity: 0.04;
+    }
+    @keyframes spin-bg { to { transform: rotate(360deg); } }
+    .easter-egg-title { font-size: 1.5rem; font-weight: 800; margin-bottom: 10px; position: relative; }
+    .easter-egg-text { color: var(--text-secondary); font-size: 0.9rem; position: relative; }
+    .easter-egg-chars { font-size: 3rem; display: flex; justify-content: center; gap: 16px; margin-bottom: 16px; position: relative; }
+    .easter-char { display: inline-block; animation: char-bounce 1.5s ease-in-out infinite; cursor: pointer; transition: transform 0.2s; }
+    .easter-char:hover { transform: scale(1.4) rotate(10deg) !important; }
+    .ec1 { animation-delay: 0s; }
+    .ec2 { animation-delay: 0.2s; }
+    .ec3 { animation-delay: 0.4s; }
+    .ec4 { animation-delay: 0.6s; }
+    .ec5 { animation-delay: 0.8s; }
+    @keyframes char-bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+
+    /* ─── TIP OF THE DAY ─── */
+    .tip-of-day {
+      background: linear-gradient(135deg, rgba(168,85,247,0.15), rgba(6,182,212,0.1));
+      border: 1px solid rgba(168,85,247,0.3); border-radius: 20px;
+      padding: 30px 36px; margin-bottom: 60px; display: flex; align-items: center; gap: 24px;
+    }
+    .tod-icon { font-size: 3rem; }
+    .tod-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 2px; color: var(--accent-purple); margin-bottom: 6px; text-transform: uppercase; }
+    .tod-text { font-size: 1.05rem; font-weight: 500; line-height: 1.6; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      border-top: 1px solid var(--border); padding: 50px 0;
+      text-align: center; color: var(--text-secondary); font-size: 0.85rem;
+      position: relative; z-index: 1;
+    }
+    .footer-logo {
+      font-size: 1.5rem; font-weight: 800; margin-bottom: 12px;
+      background: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .footer-chars { font-size: 2rem; margin: 16px 0; display: flex; justify-content: center; gap: 12px; }
+    .footer-char { display: inline-block; animation: char-bounce 2s ease-in-out infinite; }
+    .fc1 { animation-delay: 0s; } .fc2 { animation-delay: 0.3s; } .fc3 { animation-delay: 0.6s; } .fc4 { animation-delay: 0.9s; }
+
+    /* ─── SEARCH BAR ─── */
+    .search-wrap { display: flex; justify-content: center; padding: 20px 0 50px; }
+    .search-box {
+      display: flex; align-items: center; gap: 12px;
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 50px; padding: 12px 24px; width: 100%; max-width: 560px;
+      transition: all 0.3s;
+    }
+    .search-box:focus-within { border-color: rgba(168,85,247,0.5); box-shadow: var(--glow-purple); }
+    .search-icon { font-size: 1.1rem; opacity: 0.6; }
+    #search-input {
+      flex: 1; background: none; border: none; outline: none;
+      color: var(--text-primary); font-family: 'Outfit', sans-serif;
+      font-size: 0.95rem;
+    }
+    #search-input::placeholder { color: var(--text-secondary); }
+    .search-clear { cursor: pointer; opacity: 0.5; transition: opacity 0.2s; font-size: 1rem; display: none; }
+    .search-clear:hover { opacity: 1; }
+    .no-results { text-align: center; padding: 40px; color: var(--text-secondary); display: none; }
+    .no-results-img { font-size: 4rem; margin-bottom: 12px; }
+
+    /* ─── PROGRESS BAR ─── */
+    .reading-progress {
+      position: fixed; top: 0; left: 0; height: 3px; z-index: 200;
+      background: linear-gradient(90deg, var(--accent-purple), var(--accent-cyan), var(--accent-pink));
+      transition: width 0.1s;
+    }
+
+    /* ─── BACK TO TOP ─── */
+    #back-top {
+      position: fixed; bottom: 30px; right: 30px; z-index: 99;
+      width: 50px; height: 50px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan));
+      border: none; cursor: pointer; font-size: 1.2rem; color: white;
+      box-shadow: var(--glow-purple); transition: all 0.3s;
+      opacity: 0; transform: translateY(20px); pointer-events: none;
+      display: flex; align-items: center; justify-content: center;
+    }
+    #back-top.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    #back-top:hover { transform: translateY(-4px); }
+
+    /* ─── HIGHLIGHT ─── */
+    mark { background: rgba(168,85,247,0.3); color: inherit; border-radius: 2px; padding: 0 2px; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .characters-card { flex-direction: column; text-align: center; }
+      .characters-img { width: 160px; }
+      .tip-of-day { flex-direction: column; text-align: center; }
+      .stats-bar { gap: 10px; }
+      .tips-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Reading progress -->
+<div class="reading-progress" id="reading-progress"></div>
+
+<!-- Background -->
+<div class="bg-orbs">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="orb orb-4"></div>
+</div>
+<div class="particles" id="particles"></div>
+
+<!-- Navbar -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo"><span>🎨</span> Procreate Гид</div>
+    <div class="nav-links">
+      <a class="nav-link" href="#gestures">🖐️ Жесты</a>
+      <a class="nav-link" href="#drawing">✏️ Рисование</a>
+      <a class="nav-link" href="#layers">🧱 Слои</a>
+      <a class="nav-link" href="#selection">✂️ Выделение</a>
+      <a class="nav-link" href="#animation">🎬 Анимация</a>
+      <a class="nav-link" href="#export">📁 Экспорт</a>
+      <a class="nav-link" href="#brushes">🖌️ Кисти</a>
+      <a class="nav-link" href="#settings">⚙️ Настройки</a>
+      <a class="nav-link" href="#secrets">💡 Секреты</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<div class="container">
+  <section class="hero">
+    <div class="hero-badge">✨ Полный гид для начинающих и продвинутых</div>
+    <h1>
+      <span class="line-1">Секретные функции</span>
+      <span class="line-2">Procreate</span>
+    </h1>
+    <p class="hero-sub">
+      Все скрытые жесты, хитрости и малоизвестные возможности Procreate в одном месте.
+      Учись рисовать быстрее, умнее и с удовольствием! 🚀
+    </p>
+    <div class="hero-banner">
+      <img src="images/banner.jpg" alt="Procreate Digital Art Studio" />
+    </div>
+  </section>
+
+  <!-- Crew intro -->
+  <section class="characters-section">
+    <div class="characters-card">
+      <img src="images/characters.jpg" alt="Наши гиды" class="characters-img" />
+      <div class="characters-text">
+        <h2>🦸 Наши гиды по Procreate!</h2>
+        <p>
+          Встречай свою команду помощников! Они проведут тебя через все секреты Procreate,
+          от простых жестов до магии слоёв. Вместе учиться — веселее! 🎉
+        </p>
+        <div class="crew-names">
+          <span class="crew-tag tag-spider">🕷️ Spidey — мастер жестов</span>
+          <span class="crew-tag tag-pony">🦄 Sparkle — хранитель слоёв</span>
+          <span class="crew-tag tag-sans">💀 Skully — гуру кистей</span>
+          <span class="crew-tag tag-brawl">🌵 Cactaur — профи трансформаций</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <div class="stats-bar">
+    <div class="stat-chip">🖐️ <span class="stat-num" style="color:var(--accent-purple)">12</span> жестов</div>
+    <div class="stat-chip">🎨 <span class="stat-num" style="color:var(--accent-cyan)">8</span> инструментов рисования</div>
+    <div class="stat-chip">🧱 <span class="stat-num" style="color:var(--accent-pink)">10</span> функций слоёв</div>
+    <div class="stat-chip">✂️ <span class="stat-num" style="color:var(--accent-yellow)">7</span> режимов</div>
+    <div class="stat-chip">💡 <span class="stat-num" style="color:var(--accent-green)">5</span> пасхалок</div>
+    <div class="stat-chip">⚙️ <span class="stat-num" style="color:var(--accent-orange)">Всё</span> на русском</div>
+  </div>
+
+  <!-- Tip of the day -->
+  <div class="tip-of-day">
+    <div class="tod-icon">⚡</div>
+    <div>
+      <div class="tod-label">Совет дня от Skully 💀</div>
+      <div class="tod-text" id="tod-text">
+        Нажми и удержи палец на холсте — появится пипетка для взятия цвета с любой точки!
+        Это в 10 раз быстрее, чем переходить в панель цветов 🎨
+      </div>
+    </div>
+  </div>
+
+  <!-- Search -->
+  <div class="search-wrap">
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="search-input" placeholder="Найти функцию... (например: Alpha Lock, ColorDrop)" />
+      <span class="search-clear" id="search-clear">✕</span>
+    </div>
+  </div>
+  <div class="no-results" id="no-results">
+    <div class="no-results-img">🦄</div>
+    <p>Ничего не найдено! Попробуй другой запрос</p>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- SECTION 1: GESTURES -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <section class="category-section cat-purple" id="gestures">
+    <div class="category-header">
+      <div class="category-icon">🖐️</div>
+      <div class="category-title-wrap">
+        <h2>Жесты (Gestures)</h2>
+        <p>Магия пальцев — управляй Procreate как профи без меню</p>
+      </div>
+      <span class="cat-count">12 жестов</span>
+    </div>
+    <div class="tips-grid">
+
+      <div class="tip-card" data-search="отмена undo два пальца тап">
+        <div class="tip-hot">ТОП</div>
+        <div class="tip-title"><span class="tip-emoji">↩️</span> Отмена действия</div>
+        <div class="tip-body">Тапни двумя пальцами — последнее действие отменится. Удержи пальцы — начнётся серия отмен автоматически! Незаменимо при ошибках.</div>
+        <div class="tip-gesture">👆👆 Тап 2 пальцами</div>
+      </div>
+
+      <div class="tip-card" data-search="повтор redo три пальца">
+        <div class="tip-title"><span class="tip-emoji">↪️</span> Повтор (Redo)</div>
+        <div class="tip-body">Тапни тремя пальцами — повторить последнее отменённое действие. Работает в паре с отменой.</div>
+        <div class="tip-gesture">👆👆👆 Тап 3 пальцами</div>
+      </div>
+
+      <div class="tip-card" data-search="копировать вырезать вставить три пальца вниз меню">
+        <div class="tip-hot">ТОП</div>
+        <div class="tip-title"><span class="tip-emoji">📋</span> Копировать / Вырезать</div>
+        <div class="tip-body">Свайп тремя пальцами ВНИЗ — появляется меню: <strong>Cut / Copy / Copy All / Paste</strong>. Быстрее, чем через любое другое меню!</div>
+        <div class="tip-gesture">👆👆👆 Свайп 3 пальцами ↓</div>
+      </div>
+
+      <div class="tip-card" data-search="вставить paste три пальца вверх">
+        <div class="tip-title"><span class="tip-emoji">📌</span> Вставить (Paste)</div>
+        <div class="tip-body">Свайп тремя пальцами ВВЕРХ — вставляет скопированное. Можно также выбрать Paste из меню копирования.</div>
+        <div class="tip-gesture">👆👆👆 Свайп 3 пальцами ↑</div>
+      </div>
+
+      <div class="tip-card" data-search="пипетка цвет удержать палец eyedropper">
+        <div class="tip-hot">ТОП</div>
+        <div class="tip-title"><span class="tip-emoji">💧</span> Пипетка — взять цвет</div>
+        <div class="tip-body">Удержи палец на холсте — появится пипетка. Перемести на нужный пиксель и отпусти — цвет взят! Очень быстро и удобно для рисования по референсу.</div>
+        <div class="tip-gesture">👆 Долгое нажатие</div>
+      </div>
+
+      <div class="tip-card" data-search="quickmenu быстрое меню два пальца удержать">
+        <div class="tip-title"><span class="tip-emoji">⚡</span> QuickMenu</div>
+        <div class="tip-body">Удержи ДВА пальца на холсте — появится кольцо быстрых действий. Можно настроить 6 своих любимых функций!</div>
+        <div class="tip-gesture">👆👆 Долгое нажатие</div>
+      </div>
+
+      <div class="tip-card" data-search="colordrop заливка цвет потрясти порог threshold">
+        <div class="tip-hot">WOW</div>
+        <div class="tip-title"><span class="tip-emoji">🪣</span> Быстрая заливка (ColorDrop)</div>
+        <div class="tip-body">Перетащи цвет из кружка в угол прямо на область. Не отпуская, <strong>потряси пальцем влево/вправо</strong> — меняется порог заливки! Закрашивает больше или меньше.</div>
+        <div class="tip-gesture">🎨 Перетащить + трясти ↔️</div>
+      </div>
+
+      <div class="tip-card" data-search="масштаб zoom два пальца двойной тап fit canvas">
+        <div class="tip-title"><span class="tip-emoji">🔭</span> Масштаб на весь экран</div>
+        <div class="tip-body">Двойной тап ДВУМЯ пальцами — холст мгновенно подстраивается под экран (Fit Canvas). Удобно вернуться к общему виду после работы с деталями.</div>
+        <div class="tip-gesture">👆👆 Двойной тап</div>
+      </div>
+
+      <div class="tip-card" data-search="прозрачность слой opacity палец жест">
+        <div class="tip-title"><span class="tip-emoji">🌫️</span> Прозрачность слоя жестом</div>
+        <div class="tip-body">Зажми слой одним пальцем (двойной тап + держи) → другим пальцем двигай вправо/влево прямо по холсту — меняется прозрачность в реальном времени!</div>
+        <div class="tip-gesture">👆 Зажать слой + тянуть ↔️</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- SECTION 2: DRAWING -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <section class="category-section cat-cyan" id="drawing">
+    <div class="category-header">
+      <div class="category-icon">✏️</div>
+      <div class="category-title-wrap">
+        <h2>Рисование</h2>
+        <p>Инструменты, которые делают линии идеальными</p>
+      </div>
+      <span class="cat-count">8 функций</span>
+    </div>
+    <div class="tips-grid">
+
+      <div class="tip-card" data-search="quickshape фигура круг квадрат прямоугольник овал идеальный">
+        <div class="tip-hot">ТОП</div>
+        <div class="tip-title"><span class="tip-emoji">⭕</span> QuickShape — идеальные фигуры</div>
+        <div class="tip-body">Нарисуй любую фигуру и <strong>не отрывай палец</strong> — Procreate выровняет её до идеального круга, квадрата, овала или прямоугольника. Задержи ещё — появятся синие точки для ручной коррекции!</div>
+        <div class="tip-gesture">✏️ Нарисовать + удержать</div>
+      </div>
+
+      <div class="tip-card" data-search="quickline прямая линия дуга идеальная">
+        <div class="tip-title"><span class="tip-emoji">📏</span> QuickLine — идеальные линии</div>
+        <div class="tip-body">То же самое для линий и дуг! Нарисуй линию, удержи палец — она выровняется в идеально прямую. Работает и с дугами!</div>
+        <div class="tip-gesture">✏️ Нарисовать линию + удержать</div>
+      </div>
+
+      <div class="tip-card" data-search="snapping magnetics примагничивание углы центр края">
+        <div class="tip-title"><span class="tip-emoji">🧲</span> Snapping / Magnetics</div>
+        <div class="tip-body">Включи в Actions → Prefs → Magnetics — фигуры и объекты будут «примагничиваться» к краям, центру холста, углам 15°/45°. Идеально для композиций!</div>
+        <div class="tip-gesture">⚙️ Actions → Prefs → Magnetics</div>
+      </div>
+
+      <div class="tip-card" data-search="streamline стабилизация дрожание линия кисть">
+        <div class="tip-hot">WOW</div>
+        <div class="tip-title"><span class="tip-emoji">〰️</span> Streamline — стабилизация линий</div>
+        <div class="tip-body">В настройках кисти (Brush Studio → Stabilization → StreamLine) — убирает дрожание руки в реальном времени. Линии становятся плавными даже если рука дрожит!</div>
+        <div class="tip-gesture">🖌️ Brush Studio → Stabilization</div>
+      </div>
+
+      <div class="tip-card" data-search="symmetry симметрия зеркало вертикальная горизонтальная радиальная квадрант drawing guide">
+        <div class="tip-hot">ТОП</div>
+        <div class="tip-title"><span class="tip-emoji">🪞</span> Симметрия (Symmetry)</div>
+        <div class="tip-body">Actions → Canvas → Drawing Guide → Symmetry. Выбери тип: вертикальная, горизонтальная, радиальная или квадрант. Рисуешь с одной стороны — зеркалится автоматически!</div>
+        <div class="tip-gesture">⚙️ Canvas → Drawing Guide → Symmetry</div>
+      </div>
+
+      <div class="tip-card" data-search="perspective guide перспектива направляющие точка схода">
+        <div class="tip-title"><span class="tip-emoji">🏙️</span> Perspective Guide</div>
+        <div class="tip-body">Actions → Canvas → Drawing Guide → Perspective. Настраивай точки схода — линии будут примагничиваться к ним. Идеально для архитектуры и пейзажей с перспективой!</div>
+        <div class="tip-gesture">⚙️ Canvas → Perspective Guide</div>
+      </div>
+
+      <div class="tip-card" data-search="drawing assist линии направляющая автоматически">
+        <div class="tip-title"><span class="tip-emoji">🤖</span> StreamLine Assist</div>
+        <div class="tip-body">При активном Drawing Guide включается автоматически — все линии следуют сетке направляющих. QuickShape для линий с направляющей!</div>
+        <div class="tip-gesture">✅ Включается автоматически</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- SECTION 3: LAYERS -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <section class="category-section cat-pink" id="layers">
+    <div class="category-header">
+      <div class="category-icon">🧱</div>
+      <div class="category-title-wrap">
+        <h2>Слои (Layers)</h2>
+        <p>Слои — сердце Procreate. Освой их и рисунок будет управляемым</p>
+      </div>
+      <span class="cat-count">10 функций</span>
+    </div>
+    <div class="tips-grid">
+
+      <div class="tip-card" data-search="alpha lock блокировка прозрачность пиксели свайп вправо">
+        <div class="tip-hot">ТОП</div>
+        <div class="tip-title"><span class="tip-emoji">🔒</span> Alpha Lock</div>
+        <div class="tip-body">Свайп ДВУМЯ пальцами по слою ВПРАВО — активируется Alpha Lock (слой станет клетчатым). Теперь ты рисуешь только поверх существующих пикселей, не выходя за края!</div>
+        <div class="tip-gesture">👆👆 Свайп по слою →</div>
+      </div>
+
+      <div class="tip-card" data-search="clipping mask маска обтравочная тени блики текстуры">
+        <div class="tip-hot">ТОП</div>
+        <div class="tip-title"><span class="tip-emoji">📎</span> Clipping Mask</div>
+        <div class="tip-body">Зажми слой → выбери «Clipping Mask». Этот слой будет видим только там, где есть пиксели слоя ниже. Идеально для теней, бликов и текстур без выхода за контур!</div>
+        <div class="tip-gesture">👆 Удержать слой → Clipping Mask</div>
+      </div>
+
+      <div class="tip-card" data-search="дублировать слой свайп влево duplicate">
+        <div class="tip-title"><span class="tip-emoji">📋</span> Дублирование слоя</div>
+        <div class="tip-body">Свайп по слою ВЛЕВО → появятся кнопки Lock / Duplicate / Delete. Нажми Duplicate — получишь точную копию слоя выше.</div>
+        <div class="tip-gesture">👆 Свайп по слою ←</div>
+      </div>
+
+      <div class="tip-card" data-search="удалить слой delete свайп влево">
+        <div class="tip-title"><span class="tip-emoji">🗑️</span> Удаление слоя</div>
+        <div class="tip-body">Свайп по слою ВЛЕВО → кнопка Delete. Слой удаляется мгновенно. Можно отменить жестом двух пальцев!</div>
+        <div class="tip-gesture">👆 Свайп ← → Delete</div>
+      </div>
+
+      <div class="tip-card" data-search="объединить merge слои pinch щипок">
+        <div class="tip-hot">WOW</div>
+        <div class="tip-title"><span class="tip-emoji">🤏</span> Объединение слоёв</div>
+        <div class="tip-body">Выдели нужные слои (тап по каждому) и сведи их <strong>щипком двух пальцев</strong> в панели слоёв — они объединятся в один! Быстрее, чем через меню Merge.</div>
+        <div class="tip-gesture">🤏 Pinch по слоям</div>
+      </div>
+
+      <div class="tip-card" data-search="group группировка слои несколько">
+        <div class="tip-title"><span class="tip-emoji">📁</span> Группировка слоёв</div>
+        <div class="tip-body">Тапни несколько слоёв (с включённым выбором) → кнопка Group. Слои собираются в папку — удобно для организации сложных рисунков!</div>
+        <div class="tip-gesture">Выбрать слои → Group</div>
+      </div>
+
+      <div class="tip-card" data-search="reference window миниатюра вся картинка приближение">
+        <div class="tip-title"><span class="tip-emoji">🖼️</span> Reference Window</div>
+        <div class="tip-body">В панели слоёв вкладка Reference — показывает миниатюру всего рисунка, пока ты приближен к деталям. Никогда не теряй общий вид!</div>
+        <div class="tip-gesture">Слои → вкладка Reference</div>
+      </div>
+
+      <div class="tip-card" data-search="blend mode смешение multiply screen overlay режим">
+        <div class="tip-title"><span class="tip-emoji">🎭</span> Blend Modes — режимы смешения</div>
+        <div class="tip-body">Тапни по <strong>названию слоя</strong> (не по галочке!) → выбор режима смешения (Multiply, Screen, Overlay и т.д.) с живым просмотром при свайпе по списку!</div>
+        <div class="tip-gesture">👆 Тап по названию слоя</div>
+      </div>
+
+      <div class="tip-card" data-search="layer mask маска слоя без разрушения неразрушающая">
+        <div class="tip-title"><span class="tip-emoji">🎭</span> Layer Mask (Маска слоя)</div>
+        <div class="tip-body">Зажми слой → Mask. Создаётся маска — чёрное скрывает, белое показывает. Можно стирать и возвращать части слоя без потери пикселей!</div>
+        <div class="tip-gesture">👆 Удержать слой → Mask</div>
+      </div>
+
+      <div class="tip-card" data-search="текст text layer растрировать фильтры drawing assist">
+        <div class="tip-title"><span class="tip-emoji">🔤</span> Текстовые слои + Drawing Assist</div>
+        <div class="tip-body">После Add Text → растрируй слой → можно применять фильтры и кисти прямо по тексту! Плюс Drawing Assist работает на текстовых слоях.</div>
+        <div class="tip-gesture">Текст → Растрировать</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- SECTION 4: SELECTION & TRANSFORM -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <section class="category-section cat-yellow" id="selection">
+    <div class="category-header">
+      <div class="category-icon">✂️</div>
+      <div class="category-title-wrap">
+        <h2>Выделение и трансформация</h2>
+        <p>Перемещай, деформируй, редактируй без ограничений</p>
+      </div>
+      <span class="cat-count">7 режимов</span>
+    </div>
+    <div class="tips-grid">
+
+      <div class="tip-card" data-search="selection режим automatic freehand rectangle ellipse выделение">
+        <div class="tip-title"><span class="tip-emoji">🎯</span> Режимы выделения</div>
+        <div class="tip-body">4 режима: <strong>Automatic</strong> (по цвету), <strong>Freehand</strong> (от руки), <strong>Rectangle</strong> и <strong>Ellipse</strong>. Переключай зажатием кнопки Selection!</div>
+        <div class="tip-gesture">Зажать кнопку Selection</div>
+      </div>
+
+      <div class="tip-card" data-search="freehand добавить вычесть комбинировать выделение формы">
+        <div class="tip-title"><span class="tip-emoji">➕</span> Freehand + модификатор</div>
+        <div class="tip-body">В режиме Freehand можно комбинировать зоны: добавлять и вычитать области в одном выделении. Зажми кнопку для переключения Add/Remove!</div>
+        <div class="tip-gesture">✂️ Add / Remove в Freehand</div>
+      </div>
+
+      <div class="tip-card" data-search="liquify деформация push twirl pinch expand crystals edge">
+        <div class="tip-hot">WOW</div>
+        <div class="tip-title"><span class="tip-emoji">💧</span> Liquify — жидкая деформация</div>
+        <div class="tip-body">Деформирует рисунок без потери качества! Режимы: <strong>Push</strong> (толкать), <strong>Twirl</strong> (скручивать), <strong>Pinch</strong> (сжимать), <strong>Expand</strong> (растягивать), <strong>Crystals</strong>, <strong>Edge</strong>. Идеально для коррекции пропорций!</div>
+        <div class="tip-gesture">⚙️ Adjust → Liquify</div>
+      </div>
+
+      <div class="tip-card" data-search="transform snapping примагничивание центр края объект">
+        <div class="tip-title"><span class="tip-emoji">🧲</span> Transform + Snapping</div>
+        <div class="tip-body">В режиме Transform включи Snapping — объект будет примагничиваться по центру/краям холста и других объектов. Идеально для выравнивания!</div>
+        <div class="tip-gesture">Transform → ✓ Snapping</div>
+      </div>
+
+      <div class="tip-card" data-search="warp деформация сетка текстура неровная поверхность">
+        <div class="tip-title"><span class="tip-emoji">🌐</span> Warp — деформация по сетке</div>
+        <div class="tip-body">В Transform → Warp — свободная деформация по сетке. Незаменимо для наложения текстур на неровные поверхности, складки ткани, флаги и т.д.!</div>
+        <div class="tip-gesture">Transform → Warp</div>
+      </div>
+
+      <div class="tip-card" data-search="uniform freeform distort warp 4 режима трансформация">
+        <div class="tip-title"><span class="tip-emoji">🔄</span> 4 режима трансформации</div>
+        <div class="tip-body"><strong>Uniform</strong> (пропорционально), <strong>Freeform</strong> (свободно), <strong>Distort</strong> (перспектива), <strong>Warp</strong> (сетка). Выбирай вверху экрана при активном Transform!</div>
+        <div class="tip-gesture">Transform → выбор режима ↑</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- SECTION 5: ANIMATION -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <section class="category-section cat-green" id="animation">
+    <div class="category-header">
+      <div class="category-icon">🎬</div>
+      <div class="category-title-wrap">
+        <h2>Анимация и запись</h2>
+        <p>Оживляй рисунки прямо в Procreate — без лишних приложений</p>
+      </div>
+      <span class="cat-count">3 функции</span>
+    </div>
+    <div class="tips-grid">
+
+      <div class="tip-card" data-search="animation assist анимация кадры слои onion skin покадровая">
+        <div class="tip-hot">WOW</div>
+        <div class="tip-title"><span class="tip-emoji">🎞️</span> Animation Assist</div>
+        <div class="tip-body">Actions → Canvas → Animation Assist. Каждый слой становится кадром анимации! Есть Onion Skin (полупрозрачные соседние кадры) — удобно для движения. Покадровая анимация прямо в Procreate!</div>
+        <div class="tip-gesture">⚙️ Canvas → Animation Assist</div>
+      </div>
+
+      <div class="tip-card" data-search="timelapse time-lapse видео запись процесс экспорт">
+        <div class="tip-hot">ТОП</div>
+        <div class="tip-title"><span class="tip-emoji">📹</span> Time-lapse запись</div>
+        <div class="tip-body">Procreate <strong>автоматически</strong> записывает весь процесс рисования с момента создания холста! Экспортируй через Actions → Video → Export time-lapse. Делись своим процессом в TikTok/Reels!</div>
+        <div class="tip-gesture">Actions → Video → Export</div>
+      </div>
+
+      <div class="tip-card" data-search="timelapse replay просмотр процесс рисования">
+        <div class="tip-title"><span class="tip-emoji">▶️</span> Time-lapse Replay</div>
+        <div class="tip-body">Посмотри весь процесс рисования не выходя из приложения! Actions → Video → Timelapse Replay. Удобно для самоанализа и обучения.</div>
+        <div class="tip-gesture">Actions → Video → Replay</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- SECTION 6: EXPORT -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <section class="category-section cat-orange" id="export">
+    <div class="category-header">
+      <div class="category-icon">📁</div>
+      <div class="category-title-wrap">
+        <h2>Экспорт и файлы</h2>
+        <p>Сохраняй и делись своими работами правильно</p>
+      </div>
+      <span class="cat-count">5 функций</span>
+    </div>
+    <div class="tips-grid">
+
+      <div class="tip-card" data-search="procreate формат слои структура сохранить экспорт">
+        <div class="tip-title"><span class="tip-emoji">💾</span> Формат .procreate</div>
+        <div class="tip-body">При экспорте в формат <strong>.procreate</strong> сохраняются ВСЕ слои, маски, группы и настройки. Используй для передачи файла или резервной копии!</div>
+        <div class="tip-gesture">Share → Procreate</div>
+      </div>
+
+      <div class="tip-card" data-search="psd photoshop слои экспорт совместимость">
+        <div class="tip-hot">ТОП</div>
+        <div class="tip-title"><span class="tip-emoji">🖥️</span> Экспорт в PSD (Photoshop)</div>
+        <div class="tip-body">Share → PSD — экспортирует рисунок в Photoshop с <strong>полным сохранением слоёв</strong>. Идеально для профессиональной доработки или передачи клиенту!</div>
+        <div class="tip-gesture">Share → PSD</div>
+      </div>
+
+      <div class="tip-card" data-search="кисть brush файл поделиться скопировать стиль">
+        <div class="tip-title"><span class="tip-emoji">🖌️</span> Поделиться кистью</div>
+        <div class="tip-body">Зажми кисть в Brush Library → Share → сохраняется как файл .brush. Можно отправить другу или перенести на другой iPad!</div>
+        <div class="tip-gesture">Зажать кисть → Share</div>
+      </div>
+
+      <div class="tip-card" data-search="undo history история правок перезапуск приложение">
+        <div class="tip-hot">WOW</div>
+        <div class="tip-title"><span class="tip-emoji">🕐</span> История правок не пропадает!</div>
+        <div class="tip-body">Procreate хранит историю отмен даже после закрытия приложения! Можно открыть файл завтра и всё ещё отменить вчерашние действия. В разумных пределах, конечно 😄</div>
+        <div class="tip-gesture">✅ Работает автоматически</div>
+      </div>
+
+      <div class="tip-card" data-search="zip архив кисти brush import импорт набор">
+        <div class="tip-title"><span class="tip-emoji">📦</span> Импорт набора кистей через ZIP</div>
+        <div class="tip-body">ZIP-архив с несколькими файлами .brush можно перетащить в Procreate через Files — весь набор импортируется разом! Скачивай наборы из интернета и устанавливай пачкой.</div>
+        <div class="tip-gesture">Files → перетащить .zip в Procreate</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- SECTION 7: BRUSHES -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <section class="category-section cat-red" id="brushes">
+    <div class="category-header">
+      <div class="category-icon">🖌️</div>
+      <div class="category-title-wrap">
+        <h2>Кисти (Brushes)</h2>
+        <p>Кастомизируй и понимай инструменты рисования</p>
+      </div>
+      <span class="cat-count">5 функций</span>
+    </div>
+    <div class="tips-grid">
+
+      <div class="tip-card" data-search="smudge push pull размазать пиксели реалистичный переход">
+        <div class="tip-hot">WOW</div>
+        <div class="tip-title"><span class="tip-emoji">🌀</span> Smudge: Push / Pull</div>
+        <div class="tip-body">Инструмент Smudge (Smudge Tool) «толкает» пиксели вместо размазывания при нужных настройках. Идеально для реалистичных переходов кожи, волос, дыма!</div>
+        <div class="tip-gesture">🖌️ Smudge Tool</div>
+      </div>
+
+      <div class="tip-card" data-search="brush studio shape grain кастомизация текстура форма">
+        <div class="tip-title"><span class="tip-emoji">🔬</span> Brush Studio — полная кастомизация</div>
+        <div class="tip-body">Двойной тап на кисти → Brush Studio. Меняй Shape Source и Grain Source — загрузи свою текстуру из фото! Создавай уникальные кисти из любого изображения.</div>
+        <div class="tip-gesture">👆👆 Двойной тап на кисти</div>
+      </div>
+
+      <div class="tip-card" data-search="pressure tilt нажим наклон apple pencil чувствительность dynamics">
+        <div class="tip-hot">ТОП</div>
+        <div class="tip-title"><span class="tip-emoji">✍️</span> Нажим и наклон Apple Pencil</div>
+        <div class="tip-body">В Brush Studio → Dynamics → Pressure / Tilt настраивай чувствительность. Меняй, как нажим влияет на толщину, прозрачность, цвет. Наклон меняет форму кисти!</div>
+        <div class="tip-gesture">Brush Studio → Dynamics</div>
+      </div>
+
+      <div class="tip-card" data-search="дублировать кисть создать кастомный изменить один параметр">
+        <div class="tip-title"><span class="tip-emoji">⚗️</span> Быстрое создание кастомных кистей</div>
+        <div class="tip-body">Дублируй встроенную кисть → измени только ОДИН параметр. Получишь уникальный вариант. Быстрый способ собрать целый кастомный набор!</div>
+        <div class="tip-gesture">Зажать кисть → Duplicate</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- SECTION 8: SETTINGS -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <section class="category-section cat-teal" id="settings">
+    <div class="category-header">
+      <div class="category-icon">⚙️</div>
+      <div class="category-title-wrap">
+        <h2>Настройки, экономящие время</h2>
+        <p>Настрой Procreate под себя — и работа полетит</p>
+      </div>
+      <span class="cat-count">6 настроек</span>
+    </div>
+    <div class="tips-grid">
+
+      <div class="tip-card" data-search="gesture controls жест настройка действие кастомный">
+        <div class="tip-hot">ТОП</div>
+        <div class="tip-title"><span class="tip-emoji">🕹️</span> Gesture Controls — настрой жесты</div>
+        <div class="tip-body">Actions → Prefs → Gesture Controls — переназначь ЛЮБОЙ жест. Например: «смахивание тремя пальцами» → Clear Layer вместо копирования. Делай Procreate своим!</div>
+        <div class="tip-gesture">Actions → Prefs → Gestures</div>
+      </div>
+
+      <div class="tip-card" data-search="quickmenu кастомизация действия быстрые 6 кнопок">
+        <div class="tip-title"><span class="tip-emoji">⚡</span> QuickMenu — твоё кольцо</div>
+        <div class="tip-body">Настрой QuickMenu под себя — добавь 6 самых частых действий: Reference, Alpha Lock, Invert Selection, Liquify и т.п. Вызывается удержанием 2 пальцев!</div>
+        <div class="tip-gesture">Удержать QuickMenu кнопку</div>
+      </div>
+
+      <div class="tip-card" data-search="правша левша интерфейс right left handed панели">
+        <div class="tip-title"><span class="tip-emoji">🤲</span> Режим правша / левша</div>
+        <div class="tip-body">Actions → Prefs → Right/Left Handed Interface — меняет расположение всех панелей (кисти, слои, ползунки) на удобную сторону. Левши — это для вас!</div>
+        <div class="tip-gesture">Actions → Prefs → Handed</div>
+      </div>
+
+      <div class="tip-card" data-search="brush cursor размер кисти превью курсор">
+        <div class="tip-title"><span class="tip-emoji">🎯</span> Brush Cursor</div>
+        <div class="tip-body">Actions → Prefs → Brush Cursor — включи/выключи отображение размера кисти вокруг курсора. Полезно видеть реальный размер инструмента перед касанием!</div>
+        <div class="tip-gesture">Actions → Prefs → Brush Cursor</div>
+      </div>
+
+      <div class="tip-card" data-search="crop resize canvas изменить размер холст сохранить содержимое">
+        <div class="tip-title"><span class="tip-emoji">📐</span> Resize Canvas with Layers</div>
+        <div class="tip-body">Canvas → Crop and Resize → Resize Canvas with Layers — при изменении холста содержимое масштабируется пропорционально. Не придётся перемещать всё вручную!</div>
+        <div class="tip-gesture">Canvas → Crop → Resize</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- SECTION 9: SECRET TIPS -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <section class="category-section cat-purple" id="secrets">
+    <div class="category-header">
+      <div class="category-icon">💡</div>
+      <div class="category-title-wrap">
+        <h2>Секреты, которые никто не знает</h2>
+        <p>Мелочи, которые меняют всё — используй и удивляй друзей!</p>
+      </div>
+      <span class="cat-count">5 пасхалок</span>
+    </div>
+    <div class="tips-grid">
+
+      <div class="tip-card" data-search="двойной тап ластик кисть smudge последние настройки">
+        <div class="tip-hot">🤫 СЕКРЕТ</div>
+        <div class="tip-title"><span class="tip-emoji">🔮</span> Двойной тап по инструменту</div>
+        <div class="tip-body">Двойной тап по кисти, ластику или Smudge в верхней панели — открывает быстрый доступ к <strong>последним использованным настройкам</strong>! Переключайся между режимами за секунду.</div>
+        <div class="tip-gesture">👆👆 Двойной тап по инструменту</div>
+      </div>
+
+      <div class="tip-card" data-search="undo кнопка экран долгое нажатие многократная отмена">
+        <div class="tip-title"><span class="tip-emoji">🔁</span> Кнопка Undo на экране</div>
+        <div class="tip-body">Долгое нажатие на кнопку Undo/Redo прямо на экране (не жест!) — тоже запускает серию отмен. Работает и на физической кнопке Undo на совместимых аксессуарах!</div>
+        <div class="tip-gesture">👆 Долгое нажатие кнопки Undo</div>
+      </div>
+
+      <div class="tip-card" data-search="палитра palette цвета сохранить поделиться брендовые файл">
+        <div class="tip-hot">🤫 СЕКРЕТ</div>
+        <div class="tip-title"><span class="tip-emoji">🎨</span> Палитры — делись и сохраняй</div>
+        <div class="tip-body">В Color Picker → Palettes → создай палитру и нажми Share — экспортируется как файл .swatches. Делись брендовыми цветами с командой или загружай чужие наборы!</div>
+        <div class="tip-gesture">Colors → Palettes → Share</div>
+      </div>
+
+      <div class="tip-card" data-search="zip кисти набор импорт brush архив files перетащить">
+        <div class="tip-title"><span class="tip-emoji">📦</span> ZIP → целый набор кистей</div>
+        <div class="tip-body">Скачай ZIP с кистями → открой в Files → перетащи в Procreate. Весь набор установится за один раз! Экономит кучу времени при покупке/скачивании наборов.</div>
+        <div class="tip-gesture">Files → drag .zip → Procreate</div>
+      </div>
+
+      <div class="tip-card" data-search="insert photo file вставить новый слой автоматически создаётся">
+        <div class="tip-hot">🤫 СЕКРЕТ</div>
+        <div class="tip-title"><span class="tip-emoji">🖼️</span> Insert Photo → новый слой</div>
+        <div class="tip-body">Actions → Add → Insert a Photo (или File) — вставляет изображение автоматически на <strong>новый слой</strong>, не заменяя текущий! Удобно для работы с референсами.</div>
+        <div class="tip-gesture">Actions → Add → Insert Photo</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- EASTER EGG: CREW MESSAGE -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <div class="easter-egg" id="easter-egg">
+    <div class="easter-egg-chars">
+      <span class="easter-char ec1" title="Spider-Man говорит: Паутина знаний — сила!">🕷️</span>
+      <span class="easter-char ec2" title="Rainbow Dash говорит: Ты уже 20% круче!">🦄</span>
+      <span class="easter-char ec3" title="Sans говорит: heh, я же говорил что ты справишься">💀</span>
+      <span class="easter-char ec4" title="Spike говорит: Осталось только практика!">🌵</span>
+      <span class="easter-char ec5">✨</span>
+    </div>
+    <div class="easter-egg-title">🎉 Тебя приветствует вся команда!</div>
+    <div class="easter-egg-text">
+      Нажми на любого персонажа выше — они скажут кое-что важное!<br/>
+      <strong style="color: var(--accent-cyan); display:block; margin-top:8px;" id="char-message">
+        Ты только что открыл секретный гид. Добро пожаловать в мир Procreate! 🎨
+      </strong>
+    </div>
+  </div>
+
+  <!-- ─── QUICK REFERENCE TABLE ─── -->
+  <section class="quick-ref">
+    <div class="section-header">
+      <div class="section-label" style="color: var(--accent-cyan)">📋 Шпаргалка</div>
+      <h2 class="section-title">Быстрый справочник жестов</h2>
+      <p class="section-desc">Все самые важные жесты в одной таблице — распечатай и повесь рядом с iPad!</p>
+    </div>
+    <div class="ref-table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Жест</th>
+            <th>Действие</th>
+            <th>Раздел</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="ref-gesture">2 пальца, тап</span></td><td class="ref-action">Отмена (Undo)</td><td><span class="ref-cat-badge" style="background:rgba(168,85,247,0.15);color:var(--accent-purple)">🖐️ Жесты</span></td></tr>
+          <tr><td><span class="ref-gesture">3 пальца, тап</span></td><td class="ref-action">Повтор (Redo)</td><td><span class="ref-cat-badge" style="background:rgba(168,85,247,0.15);color:var(--accent-purple)">🖐️ Жесты</span></td></tr>
+          <tr><td><span class="ref-gesture">3 пальца, свайп ↓</span></td><td class="ref-action">Меню копирования</td><td><span class="ref-cat-badge" style="background:rgba(168,85,247,0.15);color:var(--accent-purple)">🖐️ Жесты</span></td></tr>
+          <tr><td><span class="ref-gesture">3 пальца, свайп ↑</span></td><td class="ref-action">Вставить (Paste)</td><td><span class="ref-cat-badge" style="background:rgba(168,85,247,0.15);color:var(--accent-purple)">🖐️ Жесты</span></td></tr>
+          <tr><td><span class="ref-gesture">Удержать, 1 палец</span></td><td class="ref-action">Пипетка — взять цвет</td><td><span class="ref-cat-badge" style="background:rgba(168,85,247,0.15);color:var(--accent-purple)">🖐️ Жесты</span></td></tr>
+          <tr><td><span class="ref-gesture">2 пальца, удержать</span></td><td class="ref-action">QuickMenu</td><td><span class="ref-cat-badge" style="background:rgba(168,85,247,0.15);color:var(--accent-purple)">🖐️ Жесты</span></td></tr>
+          <tr><td><span class="ref-gesture">2 пальца, двойной тап</span></td><td class="ref-action">Fit Canvas (весь экран)</td><td><span class="ref-cat-badge" style="background:rgba(168,85,247,0.15);color:var(--accent-purple)">🖐️ Жесты</span></td></tr>
+          <tr><td><span class="ref-gesture">2 пальца по слою →</span></td><td class="ref-action">Alpha Lock</td><td><span class="ref-cat-badge" style="background:rgba(236,72,153,0.15);color:var(--accent-pink)">🧱 Слои</span></td></tr>
+          <tr><td><span class="ref-gesture">Свайп по слою ←</span></td><td class="ref-action">Duplicate / Delete</td><td><span class="ref-cat-badge" style="background:rgba(236,72,153,0.15);color:var(--accent-pink)">🧱 Слои</span></td></tr>
+          <tr><td><span class="ref-gesture">Pinch (щипок) по слоям</span></td><td class="ref-action">Объединить слои</td><td><span class="ref-cat-badge" style="background:rgba(236,72,153,0.15);color:var(--accent-pink)">🧱 Слои</span></td></tr>
+          <tr><td><span class="ref-gesture">Нарисовать + удержать</span></td><td class="ref-action">QuickShape / QuickLine</td><td><span class="ref-cat-badge" style="background:rgba(6,182,212,0.15);color:var(--accent-cyan)">✏️ Рисование</span></td></tr>
+          <tr><td><span class="ref-gesture">Перетащить цвет + трясти</span></td><td class="ref-action">ColorDrop + порог</td><td><span class="ref-cat-badge" style="background:rgba(168,85,247,0.15);color:var(--accent-purple)">🖐️ Жесты</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="footer-logo">🎨 Procreate Секретный Гид</div>
+    <div class="footer-chars">
+      <span class="footer-char fc1">🕷️</span>
+      <span class="footer-char fc2">🦄</span>
+      <span class="footer-char fc3">💀</span>
+      <span class="footer-char fc4">🌵</span>
+    </div>
+    <p>Сделано с ❤️ для художников, которые хотят рисовать лучше</p>
+    <p style="margin-top:8px; font-size:0.75rem; opacity:0.5;">
+      Spidey, Sparkle, Skully и Cactaur всегда рядом — рисуй смело! ✨
+    </p>
+  </div>
+</footer>
+
+<!-- Back to top -->
+<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Наверх">↑</button>
+
+<script>
+  // ─── PARTICLES ───
+  (function() {
+    const container = document.getElementById('particles');
+    const colors = ['#a855f7','#06b6d4','#ec4899','#eab308','#22c55e','#f97316'];
+    for (let i = 0; i < 25; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      p.style.cssText = `
+        left: ${Math.random()*100}%;
+        width: ${2+Math.random()*4}px;
+        height: ${2+Math.random()*4}px;
+        background: ${colors[Math.floor(Math.random()*colors.length)]};
+        animation-duration: ${8+Math.random()*14}s;
+        animation-delay: ${-Math.random()*20}s;
+        opacity: ${0.3+Math.random()*0.5};
+      `;
+      container.appendChild(p);
+    }
+  })();
+
+  // ─── READING PROGRESS ───
+  window.addEventListener('scroll', function() {
+    const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+    const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const scrolled = (winScroll / height) * 100;
+    document.getElementById('reading-progress').style.width = scrolled + '%';
+
+    const backTop = document.getElementById('back-top');
+    if (winScroll > 400) backTop.classList.add('visible');
+    else backTop.classList.remove('visible');
+  });
+
+  // ─── SEARCH ───
+  const searchInput = document.getElementById('search-input');
+  const searchClear = document.getElementById('search-clear');
+  const noResults = document.getElementById('no-results');
+
+  function doSearch(q) {
+    q = q.toLowerCase().trim();
+    searchClear.style.display = q ? 'block' : 'none';
+    const cards = document.querySelectorAll('.tip-card');
+    let found = 0;
+    cards.forEach(card => {
+      const text = (card.getAttribute('data-search') || '') + ' ' + card.innerText.toLowerCase();
+      const match = !q || text.includes(q);
+      card.style.display = match ? '' : 'none';
+      if (match) {
+        if (q) {
+          card.innerHTML = card.innerHTML.replace(/<mark>/g, '').replace(/<\/mark>/g, '');
+          highlightText(card, q);
+        }
+        found++;
+      }
+    });
+
+    // show/hide category sections if all cards hidden
+    document.querySelectorAll('.category-section').forEach(sec => {
+      const visibleCards = sec.querySelectorAll('.tip-card:not([style*="display: none"])');
+      sec.style.display = visibleCards.length === 0 && q ? 'none' : '';
+    });
+
+    noResults.style.display = found === 0 && q ? 'block' : 'none';
+  }
+
+  function highlightText(el, q) {
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null, false);
+    const nodes = [];
+    let node;
+    while(node = walker.nextNode()) nodes.push(node);
+    nodes.forEach(node => {
+      const idx = node.nodeValue.toLowerCase().indexOf(q);
+      if (idx !== -1 && node.parentNode.tagName !== 'MARK') {
+        const before = node.nodeValue.slice(0, idx);
+        const match = node.nodeValue.slice(idx, idx + q.length);
+        const after = node.nodeValue.slice(idx + q.length);
+        const frag = document.createDocumentFragment();
+        if (before) frag.appendChild(document.createTextNode(before));
+        const mark = document.createElement('mark');
+        mark.textContent = match;
+        frag.appendChild(mark);
+        if (after) frag.appendChild(document.createTextNode(after));
+        node.parentNode.replaceChild(frag, node);
+      }
+    });
+  }
+
+  searchInput.addEventListener('input', () => doSearch(searchInput.value));
+  searchClear.addEventListener('click', () => { searchInput.value = ''; doSearch(''); searchInput.focus(); });
+
+  // ─── EASTER EGG CHARACTERS ───
+  const messages = [
+    { emoji: '🕷️', msg: 'Паутина знаний — сила! Практикуй каждый день и ты станешь мастером! С любовью, Spider-Man 🕷️' },
+    { emoji: '🦄', msg: 'Friendship is Magic — и так же работает Alpha Lock с Clipping Mask! Ты уже 20% круче! — Sparkle 🦄' },
+    { emoji: '💀', msg: 'heh. знаешь, я мог бы сказать умную вещь... но скажу лучше: просто рисуй. каждый день. — Sans 💀' },
+    { emoji: '🌵', msg: 'Спайк говорит: я маленький, но у меня большие колючки знаний! Попробуй Liquify — это огонь! 🌵🔥' },
+    { emoji: '✨', msg: '✨ Ты дочитал до конца! Это само по себе пасхалка. Теперь открой Procreate и рисуй! ✨' }
+  ];
+
+  let msgEl = document.getElementById('char-message');
+  document.querySelectorAll('.easter-char').forEach((el, i) => {
+    el.addEventListener('click', function() {
+      if (messages[i]) {
+        msgEl.textContent = messages[i].msg;
+        msgEl.style.color = ['#ef4444','#f472b6','#60a5fa','#4ade80','#facc15'][i];
+        msgEl.style.animation = 'none';
+        setTimeout(() => msgEl.style.animation = '', 50);
+      }
+    });
+  });
+
+  // ─── TIP OF THE DAY ───
+  const tips = [
+    'Нажми и удержи палец на холсте — появится пипетка для взятия цвета с любой точки! Это в 10 раз быстрее, чем переходить в панель цветов 🎨',
+    'Нарисуй фигуру и не отпускай палец — QuickShape сделает её идеальной! Удержи ещё немного — появятся точки ручной коррекции ⭕',
+    'Свайп ДВУМЯ пальцами вправо по слою — мгновенно включается Alpha Lock! Рисуй только по существующим пикселям 🔒',
+    'Свайп ТРЕМЯ пальцами вниз — появляется меню Cut/Copy/Paste. Быстрее любого другого способа! ✂️',
+    'ZIP-архив с кистями можно перетащить прямо в Procreate — весь набор установится сразу! 📦',
+    'В Brush Studio меняй Streamline для сглаживания дрожащих линий — жизнь изменится! ✨',
+    'История отмен сохраняется даже после закрытия приложения! Завтра всё ещё можно отменить вчерашнее 🕐'
+  ];
+  const todEl = document.getElementById('tod-text');
+  todEl.textContent = tips[Math.floor(Math.random() * tips.length)];
+
+  // ─── SCROLL ANIMATIONS ───
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.tip-card, .category-header').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
